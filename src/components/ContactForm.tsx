@@ -74,7 +74,7 @@ export default function ContactForm() {
           phone,
           email,
           message,
-          selectedDate: selectedDate?.toLocaleDateString(),
+          selectedDate: selectedDate?.toLocaleDateString('ko-KR'),
           selectedTime,
         }),
       });
