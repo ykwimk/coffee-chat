@@ -1,5 +1,10 @@
-import { Calendar } from '@/components/ui/calendar';
+import dynamic from 'next/dynamic';
 import { useCoffeeChatContext } from './HomeContainer';
+
+const Calendar = dynamic(
+  () => import('@/components/ui/calendar').then((mod) => mod.Calendar),
+  { ssr: false, loading: () => <div className="h-60" /> },
+);
 
 export default function CalendarSection() {
   const { selectedDate, errors, setSelectedDate } = useCoffeeChatContext();
