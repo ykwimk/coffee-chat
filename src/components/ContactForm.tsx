@@ -154,8 +154,8 @@ export default function ContactForm() {
         {isLoading ? '전송 중...' : '신청하기'}
       </Button>
       <p className="mt-2 text-xs text-gray-500">
-        * 입력하신 개인정보는 저장되지 않으며, 신청 확인 메일 전송 후 즉시
-        폐기됩니다.
+        * 입력하신 정보(이름·이메일·전화번호)는 커피챗 일정 조율에만 사용되며,
+        신청 내용은 메일로 전달되고 커피챗 진행 후 삭제됩니다.
       </p>
     </section>
   );
