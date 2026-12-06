@@ -48,17 +48,9 @@ export default function ContactForm() {
       selectedTime: !!!selectedTime,
     };
 
-    if (
-      newErrors.name ||
-      newErrors.email ||
-      newErrors.selectedDate ||
-      newErrors.selectedTime
-    ) {
-      setErrors(newErrors);
-      return false;
-    }
+    setErrors(newErrors);
 
-    return true;
+    return !Object.values(newErrors).some(Boolean);
   };
 
   const handleSubmit = async () => {
