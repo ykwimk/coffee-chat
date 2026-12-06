@@ -50,34 +50,22 @@ export async function POST(request: Request) {
   }
 
   try {
-    const mailOptions = {
+    await transporter.sendMail({
       from: process.env.GMAIL_USER,
       to: process.env.RECEIVER_EMAIL,
       replyTo: email,
       subject: `[커피챗 신청] ${name}님의 신청`,
-      text: `
-        📅 신청 날짜: ${selectedDate}
-        🕒 신청 시간: ${selectedTime}
-
-        👤 이름: ${name}
-        📧 이메일: ${email}
-        📞 전화번호: ${phone || '입력되지 않음'}
-
-        📝 하고 싶은 말:
-        ${message || '없음'}
-      `,
-    };
-
-    await new Promise((resolve, reject) => {
-      transporter.sendMail(mailOptions, (err, info) => {
-        if (err) {
-          console.error(err);
-          reject(err);
-        } else {
-          console.log(info);
-          resolve(info);
-        }
-      });
+      text: [
+        `📅 신청 날짜: ${selectedDate}`,
+        `🕒 신청 시간: ${selectedTime}`,
+        '',
+        `👤 이름: ${name}`,
+        `📧 이메일: ${email}`,
+        `📞 전화번호: ${phone || '입력되지 않음'}`,
+        '',
+        '📝 하고 싶은 말:',
+        message || '없음',
+      ].join('\n'),
     });
 
     return NextResponse.json({
