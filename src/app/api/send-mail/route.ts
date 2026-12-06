@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { isValidEmail } from '@/lib/utils';
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -9,14 +10,43 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+const isText = (value: unknown, maxLength: number): value is string =>
+  typeof value === 'string' && value.length <= maxLength;
+
 export async function POST(request: Request) {
-  const { name, phone, email, message, selectedDate, selectedTime } =
-    await request.json();
+  const body = await request.json().catch(() => null);
+  const {
+    name,
+    phone = '',
+    email,
+    message = '',
+    selectedDate,
+    selectedTime,
+  } = body ?? {};
+
+  if (
+    !isText(name, 100) ||
+    !name.trim() ||
+    !isText(email, 254) ||
+    !isValidEmail(email) ||
+    !isText(phone, 20) ||
+    !isText(message, 2000) ||
+    !isText(selectedDate, 30) ||
+    !selectedDate.trim() ||
+    !isText(selectedTime, 5) ||
+    !/^\d{2}:\d{2}$/.test(selectedTime)
+  ) {
+    return NextResponse.json(
+      { ok: false, error: '입력값을 확인해주세요.' },
+      { status: 400 },
+    );
+  }
 
   try {
     const mailOptions = {
       from: process.env.GMAIL_USER,
       to: process.env.RECEIVER_EMAIL,
+      replyTo: email,
       subject: `[커피챗 신청] ${name}님의 신청`,
       text: `
         📅 신청 날짜: ${selectedDate}
