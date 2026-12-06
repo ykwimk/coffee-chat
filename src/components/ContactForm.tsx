@@ -1,10 +1,10 @@
 import { useState } from 'react';
+import { sendGAEvent } from '@next/third-parties/google';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import FormField from './FormField';
 import { useCoffeeChatContext } from './HomeContainer';
-import { sendGAEvent } from '@next/third-parties/google';
 
 interface FormData {
   name: string;
@@ -31,7 +31,8 @@ export default function ContactForm() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ): void => {
-    let { name, value } = e.target;
+    const { name } = e.target;
+    let { value } = e.target;
 
     if (name === 'phone') {
       value = value.replace(/[^0-9-]/g, '');
