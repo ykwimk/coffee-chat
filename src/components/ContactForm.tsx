@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { isValidEmail } from '@/lib/utils';
 import FormField from './FormField';
 import { useCoffeeChatContext } from './HomeContainer';
 import { sendGAEvent } from '@next/third-parties/google';
@@ -43,9 +44,9 @@ export default function ContactForm() {
   const validationForm = (): boolean => {
     const newErrors = {
       name: formData.name.trim() === '',
-      email: formData.email.trim() === '',
-      selectedDate: !!!selectedDate,
-      selectedTime: !!!selectedTime,
+      email: !isValidEmail(formData.email),
+      selectedDate: !selectedDate,
+      selectedTime: !selectedTime,
     };
 
     setErrors(newErrors);
@@ -102,6 +103,7 @@ export default function ContactForm() {
           type="text"
           className={`mt-1 ${errors.name ? 'border-red-500' : ''}`}
           name="name"
+          maxLength={100}
           value={formData.name}
           onChange={handleChange}
           placeholder="이름(회사명)을 입력하세요"
@@ -112,6 +114,7 @@ export default function ContactForm() {
           type="tel"
           className="mt-1"
           name="phone"
+          maxLength={20}
           value={formData.phone}
           onChange={handleChange}
           placeholder="010-0000-0000"
@@ -122,16 +125,23 @@ export default function ContactForm() {
           type="email"
           className={`mt-1 ${errors.email ? 'border-red-500' : ''}`}
           name="email"
+          maxLength={254}
           value={formData.email}
           onChange={handleChange}
           placeholder="example@email.com"
         />
+        {errors.email && (
+          <p className="mt-1 text-sm text-red-500">
+            올바른 이메일 주소를 입력해주세요.
+          </p>
+        )}
       </FormField>
       <FormField label="하고 싶은 말">
         <Textarea
           className="mt-1 h-36 resize-none"
           value={formData.message}
           name="message"
+          maxLength={2000}
           onChange={handleChange}
           placeholder="전달하고 싶은 내용을 간단하게 작성해주세요."
         />
