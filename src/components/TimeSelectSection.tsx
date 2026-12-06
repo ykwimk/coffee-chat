@@ -9,7 +9,6 @@ import { useCoffeeChatContext } from './HomeContainer';
 export default function TimeSelectSection() {
   const { selectedTime, errors, setSelectedTime } = useCoffeeChatContext();
 
-  // 09:00 ~ 18:00까지 30분 간격 시간 목록
   const times = [
     '09:00',
     '09:30',

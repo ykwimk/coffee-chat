@@ -3,6 +3,7 @@ import { sendGAEvent } from '@next/third-parties/google';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { isValidEmail } from '@/lib/utils';
 import FormField from './FormField';
 import { useCoffeeChatContext } from './HomeContainer';
 
@@ -44,22 +45,14 @@ export default function ContactForm() {
   const validationForm = (): boolean => {
     const newErrors = {
       name: formData.name.trim() === '',
-      email: formData.email.trim() === '',
-      selectedDate: !!!selectedDate,
-      selectedTime: !!!selectedTime,
+      email: !isValidEmail(formData.email),
+      selectedDate: !selectedDate,
+      selectedTime: !selectedTime,
     };
 
-    if (
-      newErrors.name ||
-      newErrors.email ||
-      newErrors.selectedDate ||
-      newErrors.selectedTime
-    ) {
-      setErrors(newErrors);
-      return false;
-    }
+    setErrors(newErrors);
 
-    return true;
+    return !Object.values(newErrors).some(Boolean);
   };
 
   const handleSubmit = async () => {
@@ -82,7 +75,7 @@ export default function ContactForm() {
           phone,
           email,
           message,
-          selectedDate: selectedDate?.toLocaleDateString(),
+          selectedDate: selectedDate?.toLocaleDateString('ko-KR'),
           selectedTime,
         }),
       });
@@ -111,6 +104,7 @@ export default function ContactForm() {
           type="text"
           className={`mt-1 ${errors.name ? 'border-red-500' : ''}`}
           name="name"
+          maxLength={100}
           value={formData.name}
           onChange={handleChange}
           placeholder="이름(회사명)을 입력하세요"
@@ -121,6 +115,7 @@ export default function ContactForm() {
           type="tel"
           className="mt-1"
           name="phone"
+          maxLength={20}
           value={formData.phone}
           onChange={handleChange}
           placeholder="010-0000-0000"
@@ -131,16 +126,23 @@ export default function ContactForm() {
           type="email"
           className={`mt-1 ${errors.email ? 'border-red-500' : ''}`}
           name="email"
+          maxLength={254}
           value={formData.email}
           onChange={handleChange}
           placeholder="example@email.com"
         />
+        {errors.email && (
+          <p className="mt-1 text-sm text-red-500">
+            올바른 이메일 주소를 입력해주세요.
+          </p>
+        )}
       </FormField>
       <FormField label="하고 싶은 말">
         <Textarea
           className="mt-1 h-36 resize-none"
           value={formData.message}
           name="message"
+          maxLength={2000}
           onChange={handleChange}
           placeholder="전달하고 싶은 내용을 간단하게 작성해주세요."
         />
@@ -153,8 +155,8 @@ export default function ContactForm() {
         {isLoading ? '전송 중...' : '신청하기'}
       </Button>
       <p className="mt-2 text-xs text-gray-500">
-        * 입력하신 개인정보는 저장되지 않으며, 신청 확인 메일 전송 후 즉시
-        폐기됩니다.
+        * 입력하신 정보(이름·이메일·전화번호)는 커피챗 일정 조율에만 사용되며,
+        신청 내용은 메일로 전달되고 커피챗 진행 후 삭제됩니다.
       </p>
     </section>
   );
