@@ -14,6 +14,13 @@ const isText = (value: unknown, maxLength: number): value is string =>
   typeof value === 'string' && value.length <= maxLength;
 
 export async function POST(request: Request) {
+  if (!request.headers.get('content-type')?.startsWith('application/json')) {
+    return NextResponse.json(
+      { ok: false, error: '잘못된 요청입니다.' },
+      { status: 415 },
+    );
+  }
+
   const body = await request.json().catch(() => null);
   const {
     name,
