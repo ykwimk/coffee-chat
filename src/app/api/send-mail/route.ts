@@ -48,9 +48,12 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error('메일 전송 오류:', error);
-    return NextResponse.json({
-      ok: false,
-      error: '이메일 전송에 실패했습니다.',
-    });
+    return NextResponse.json(
+      {
+        ok: false,
+        error: '이메일 전송에 실패했습니다.',
+      },
+      { status: 500 },
+    );
   }
 }
