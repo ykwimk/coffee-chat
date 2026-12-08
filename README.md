@@ -9,17 +9,6 @@
 - nodemailer (Gmail SMTP)
 - Google Analytics (`@next/third-parties`)
 
-## 환경 변수
-
-`.env.local`에 설정한다. 배포 환경(Vercel)에도 같은 값이 필요하다.
-
-| 이름                 | 설명                                                                       |
-| -------------------- | -------------------------------------------------------------------------- |
-| `GMAIL_USER`         | 메일을 보내는 Gmail 주소                                                   |
-| `GMAIL_APP_PASSWORD` | 위 계정의 [앱 비밀번호](https://support.google.com/accounts/answer/185833) |
-| `RECEIVER_EMAIL`     | 신청 메일을 받을 주소                                                      |
-| `NEXT_PUBLIC_GA_ID`  | GA4 측정 ID (없으면 GA 비활성)                                             |
-
 ## 실행
 
 패키지 매니저는 yarn을 사용한다.
